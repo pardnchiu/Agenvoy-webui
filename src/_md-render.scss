@@ -1,6 +1,12 @@
 @mixin styles {
   .md-render {
+    width: 100%;
     padding-bottom: 0.25rem;
+
+    * {
+      width: 100%;
+      color: var(--text-color);
+    }
 
     .md-h1,
     .md-h2,
@@ -9,32 +15,32 @@
     .md-h5,
     .md-h6 {
       display: block;
-      font-weight: 700;
       padding: 1rem 0 0.5rem;
+      font-weight: bold;
     }
 
     .md-h1 {
-      font-size: 20px;
+      font-size: x-large;
     }
 
     .md-h2 {
-      font-size: 17px;
+      font-size: large;
     }
 
     .md-h3 {
-      font-size: 15px;
+      font-size: medium;
     }
 
     .md-h4 {
-      font-size: 13.5px;
+      font-size: small;
     }
 
     .md-h5 {
-      font-size: 12.5px;
+      font-size: x-small;
     }
 
     .md-h6 {
-      font-size: 12px;
+      font-size: xx-small;
     }
 
     .md-bold {
@@ -140,7 +146,7 @@
       overflow-x: auto;
       white-space: pre;
       font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
+      font-size: small;
       color: var(--ink);
 
       code {
