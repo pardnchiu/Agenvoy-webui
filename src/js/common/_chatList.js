@@ -9,6 +9,7 @@ const otherTags = {
   cli: "TUI",
   tg: "TG",
   dc: "DC",
+  ...(ENABLE_LINE && { ln: "LINE" }),
   temp: "TEMP",
 };
 

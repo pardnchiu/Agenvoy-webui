@@ -10,12 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
         saveAdminChannel(this.value);
       },
       channel_enable: function () {
-        enableChannel(this.dataset.kind, channelToken(this));
+        enableChannel(this.dataset.kind, channelToken(this), channelSecret(this));
       },
       channel_keydown: function (e) {
         if (e.key === "Enter") {
           e.preventDefault();
-          enableChannel(this.dataset.kind, this.value.trim());
+          enableChannel(this.dataset.kind, channelToken(this), channelSecret(this));
         }
       },
       channel_manage: function () {

@@ -103,6 +103,8 @@ function systemInitData() {
     outputHint: "~/Downloads",
     telegram: { enabled: false, status: "" },
     discord: { enabled: false, status: "" },
+    lineShow: ENABLE_LINE,
+    line: { enabled: false, status: "" },
     adminShow: false,
     adminChannel: "",
     adminOptions: [],

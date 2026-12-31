@@ -135,6 +135,21 @@
                 <button type="button" class="submit" data-kind="discord" @click="channel_enable">{{ i18n.text_enable }}</button>
               </div>
             </div>
+            <div :if="lineShow == true" class="card" id="line-card">
+              <div class="label">
+                <strong>{{ i18n.title_line_channel }}</strong>
+                <p>{{ i18n.hint_line_channel }}</p>
+              </div>
+              <div :if="line.enabled == true" class="row" id="line-row">
+                <span>{{ line.status }}</span>
+                <button type="button" class="submit" data-kind="line" @click="channel_manage">{{ i18n.text_manage }}</button>
+              </div>
+              <div :else class="row" id="line-row">
+                <input type="password" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" :placeholder="i18n.placeholder_channel_secret" data-kind="line" data-field="secret" @keydown="channel_keydown" />
+                <input type="password" autocomplete="new-password" data-1p-ignore="true" data-lpignore="true" :placeholder="i18n.placeholder_bot_token" data-kind="line" @keydown="channel_keydown" />
+                <button type="button" class="submit" data-kind="line" @click="channel_enable">{{ i18n.text_enable }}</button>
+              </div>
+            </div>
             <div :if="adminShow == true" class="card" id="admin-card">
               <div class="label">
                 <strong>{{ i18n.title_admin_channel }}</strong>

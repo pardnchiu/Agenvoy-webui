@@ -321,6 +321,10 @@
               background-color: var(--warn);
             }
 
+            &.line {
+              background-color: var(--okay);
+            }
+
             &.pin {
               background-color: var(--error);
             }

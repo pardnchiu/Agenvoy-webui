@@ -1,6 +1,7 @@
 const CHANNEL_SPEC = {
   telegram: { label: "Telegram", path: "/v1/channel/telegram", prefix: "tg" },
   discord: { label: "Discord", path: "/v1/channel/discord", prefix: "dc" },
+  ...(ENABLE_LINE && { line: { label: "LINE", path: "/v1/channel/line", prefix: "ln", secret: true } }),
 };
 
 function channelError(text) {
@@ -102,7 +103,7 @@ async function revokeChannelChat(kind, chat) {
   refreshSystem();
 }
 
-async function sendChannel(kind, action, token) {
+async function sendChannel(kind, action, token, secret) {
   const spec = CHANNEL_SPEC[kind];
   if (!spec) {
     return;
@@ -111,6 +112,9 @@ async function sendChannel(kind, action, token) {
   const body = { action: action };
   if (token) {
     body.token = token;
+  }
+  if (secret) {
+    body.secret = secret;
   }
 
   try {
@@ -132,12 +136,16 @@ async function sendChannel(kind, action, token) {
   refreshSystem();
 }
 
-function enableChannel(kind, token) {
+function enableChannel(kind, token, secret) {
   if (!token) {
     channelError(i18n("error_token_required"));
     return;
   }
-  sendChannel(kind, "enable", token);
+  if (CHANNEL_SPEC[kind] && CHANNEL_SPEC[kind].secret && !secret) {
+    channelError(i18n("error_secret_required"));
+    return;
+  }
+  sendChannel(kind, "enable", token, secret);
 }
 
 function disableChannel(kind) {
@@ -168,6 +176,7 @@ async function channelData() {
   return {
     telegram: channelCard("telegram", status.telegram || {}, admin),
     discord: channelCard("discord", status.discord || {}, admin),
+    ...(ENABLE_LINE && { line: channelCard("line", status.line || {}, admin) }),
     adminShow: Object.keys(CHANNEL_SPEC).some((kind) => (status[kind] || {}).enabled === true),
     adminChannel: current,
     adminOptions: options,
@@ -180,6 +189,11 @@ async function saveAdminChannel(value) {
 }
 
 function channelToken(button) {
-  const input = button.closest("div.row").querySelector("input");
+  const input = button.closest("div.row").querySelector('input:not([data-field="secret"])');
+  return input ? input.value.trim() : "";
+}
+
+function channelSecret(button) {
+  const input = button.closest("div.row").querySelector('input[data-field="secret"]');
   return input ? input.value.trim() : "";
 }
