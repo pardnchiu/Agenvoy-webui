@@ -97,6 +97,18 @@
       min-width: 0;
     }
 
+    &:has(> input[data-field="secret"]) {
+      flex-wrap: wrap;
+
+      > input {
+        flex-basis: 0;
+      }
+
+      > input[data-field="secret"] {
+        flex-basis: 100%;
+      }
+    }
+
     > span {
       flex: 1 1 auto;
       min-width: 0;
